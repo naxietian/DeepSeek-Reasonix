@@ -572,6 +572,11 @@ const rawInitialBytes = [...initialJS, ...initialCSS, ...appShellCSS]
 // 2109672 B versus 2107862 B, including 311 B for service-restart recovery.
 // Keep the 186 B producer margin at the smallest one-decimal ceiling; gzip,
 // chunk, CSS, locale, and resident-history limits remain unchanged.
-const rawInitialBudgetKiB = 2_060.5;
+// Keeping the long-topicbar chrome trigger non-shrinkable adds 302 B locally
+// (2109974 B versus 2109672 B on the session-navigation base). Preserve the
+// 186 B Linux producer difference (<=2110160 B) at the next one-decimal
+// ceiling; compressed, chunk, CSS, locale, and resident-history limits remain
+// unchanged.
+const rawInitialBudgetKiB = 2_060.7;
 assertBudget("initial raw JavaScript and CSS", rawInitialBytes, rawInitialBudgetKiB * 1024);
 assertBudget("largest initial JavaScript chunk raw", largestInitialJSRaw, 1_000 * 1024);

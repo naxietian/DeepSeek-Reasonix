@@ -22322,6 +22322,14 @@ body > .mermaid-diagram--fullscreen {
   opacity: 0.5;
 }
 
+/* Tooltip wraps the sidebar toggle in an inline-flex span. Keep that wrapper
+   from flex-shrinking alongside the title, otherwise the 30px button overflows
+   the compressed trigger and covers the title's first characters at narrow
+   widths. */
+.topicbar > .tooltip-trigger {
+  flex: 0 0 auto;
+}
+
 .topicbar__identity {
   flex: 1 1 auto;
   min-width: 0;

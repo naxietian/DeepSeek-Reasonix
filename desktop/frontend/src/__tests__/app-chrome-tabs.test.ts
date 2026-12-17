@@ -381,6 +381,14 @@ ok(
   "the shell bar is the window drag surface and opts its controls out",
 );
 
+// Tooltip wraps the sidebar toggle, so the trigger is the flex item that
+// shrinks with the title. If it shrinks below the fixed 30px button the button
+// overflows the gap and paints over the first characters of a long title.
+ok(
+  finalDeclaration(".topicbar > .tooltip-trigger", "flex") === "0 0 auto",
+  "the sidebar toggle wrapper keeps its width so a long title cannot overlap it",
+);
+
 ok(
   finalDeclaration(".msg", "--reasonix-draggable") === undefined &&
     finalDeclaration(".msg", "-webkit-app-region") === undefined &&
