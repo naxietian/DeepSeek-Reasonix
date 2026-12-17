@@ -313,10 +313,16 @@ func repairOwnedShortcut(path, installRoot string) (bool, error) {
 		if err := shortcut.setString(shortcut.link.VTable.SetPath, plan.target); err != nil {
 			return false, err
 		}
+		// IShellLinkW::SetPath may rewrite the working directory as a side
+		// effect when the new target lives inside it. Always write the
+		// intended directory after changing the target: normalize only an
+		// empty/owned directory, and otherwise restore the user's custom one.
 		if repairShortcutWorkingDirectory(workingDir, target, installRoot) {
 			if err := shortcut.setString(shortcut.link.VTable.SetWorkingDirectory, installRoot); err != nil {
 				return false, err
 			}
+		} else if err := shortcut.setString(shortcut.link.VTable.SetWorkingDirectory, workingDir); err != nil {
+			return false, err
 		}
 	}
 	if plan.icon != "" {
