@@ -40,7 +40,8 @@ function Get-InstalledVersion {
 function Get-ArchivedVersions {
   if (-not (Test-Path -LiteralPath $installerRoot)) { return @() }
   return @(Get-ChildItem -LiteralPath $installerRoot -Directory | Where-Object {
-      Test-Path -LiteralPath (Join-Path $_.FullName 'Reasonix-windows-amd64-installer.exe')
+      $_.Name -notlike '_*' -and
+      (Test-Path -LiteralPath (Join-Path $_.FullName 'Reasonix-windows-amd64-installer.exe'))
     } | Sort-Object Name -Descending | ForEach-Object { $_.Name })
 }
 
